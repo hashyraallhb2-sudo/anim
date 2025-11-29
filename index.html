@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter × Hunter – القناص مدبلج عربي</title>
+<style>
+body { margin:0; font-family: Arial; background:#111; color:#eee; }
+.container { max-width: 900px; margin:auto; padding:20px; }
+.header { text-align:center; }
+.header img { max-width:100%; border-radius:10px; }
+.info, .episodes { background:#222; padding:15px; border-radius:10px; margin-top:20px; }
+.info h2, .episodes h2 { color:#f39c12; margin-top:0; }
+.episode-list { list-style:none; padding:0; }
+.episode-list li { padding:10px; background:#333; margin-bottom:8px; border-radius:5px; cursor:pointer; transition:0.3s; }
+.episode-list li:hover { background:#444; }
+.player { margin-top:20px; text-align:center; position:relative; }
+video { width:100%; height:500px; border-radius:10px; background:#000; }
+#adOverlay {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95);
+  color:#f39c12; font-size:18px; border-radius:10px; z-index:2; text-align:center; padding:20px; display:none;
+}
+#adOverlay iframe, #adOverlay video { width:80%; height:300px; border:none; border-radius:10px; margin-bottom:20px; }
+#adOverlay button { padding:10px 20px; background:#f39c12; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px; }
+#adOverlay p { margin-top:10px; font-weight:bold; }
+#nextAdTimer { margin-top:10px; font-size:16px; color:#f39c12; }
+.footer { text-align:center; margin:30px 0 10px; font-size:0.9em; color:#777; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>القناص – Hunter × Hunter (مدبلج عربي)</h1>
+    <img src="https://e.top4top.io/s_3619decsa0.png" alt="Hunter x Hunter">
+  </div>
+
+  <div class="info">
+    <h2>معلومات عن الأنمي</h2>
+    <p><strong>القصة:</strong> تدور حول فتى يُدعى غون ينطلق في رحلة ليصبح صيادًا محترفًا ويبحث عن والده.</p>
+    <p><strong>النوع:</strong> أكشن – مغامرات – شونِن</p>
+    <p><strong>عدد الحلقات:</strong> 148 حلقة</p>
+    <p><strong>الدبلجة:</strong> العربية</p>
+  </div>
+
+  <div class="episodes">
+    <h2>قائمة الحلقات</h2>
+    <ul class="episode-list">
+<!-- 👇👇 جميع الحلقات الـ148 جاهزة 👇👇 -->
+
+<script>
+for(let i=1; i<=148; i++){
+  document.write(`<li data-video="https://ccdko90.com/videos/qanas/EP${i}.mp4">الحلقة ${i}</li>`);
+}
+</script>
+
+<!-- 👆👆 نهاية توليد الحلقات 👆👆 -->
+    </ul>
+  </div>
+
+  <div class="player">
+    <video id="videoPlayer" controls></video>
+
+    <div id="adOverlay">
+      <iframe id="adFrame" src="" allowfullscreen></iframe>
+      <button id="startAd">ابدأ الإعلان</button>
+      <p id="adCountdown">مدة الإعلان: 15 ثانية</p>
+    </div>
+
+    <div id="nextAdTimer">الإعلان التالي بعد: 120 ثانية</div>
+  </div>
+
+  <div class="footer">
+    <p>حقوق العرض لفريق الدبلجة أو الناشر — للاستخدام الشخصي فقط.</p>
+  </div>
+
+</div>
+
+<script>
+const videoPlayer = document.getElementById('videoPlayer');
+const adOverlay = document.getElementById('adOverlay');
+const adFrame = document.getElementById('adFrame');
+const startAdBtn = document.getElementById('startAd');
+const adCountdown = document.getElementById('adCountdown');
+const nextAdTimerEl = document.getElementById('nextAdTimer');
+
+// رابط الإعلان الجديد
+const adLink = "https://www.effectivegatecpm.com/ijseh8dbyd?key=b69f33f89c68d3cdfffbd59aab79fc4e";
+
+let currentVideo = "";
+let resumeTime = 0;
+let countdownTimer;
+let nextAdCountdown = 120;
+let nextAdInterval;
+
+// عند الضغط على أي حلقة
+document.querySelectorAll('.episode-list li').forEach(ep => {
+  ep.addEventListener('click', () => {
+    currentVideo = ep.getAttribute('data-video');
+    videoPlayer.src = currentVideo;
+    videoPlayer.pause();
+    showAdOverlay();
+  });
+});
+
+// إظهار إعلان إجباري
+function showAdOverlay() {
+  resumeTime = videoPlayer.currentTime;
+  adFrame.src = adLink;
+  adOverlay.style.display = "flex";
+  videoPlayer.pause();
+  clearInterval(nextAdInterval);
+  startAdBtn.disabled = false;
+  adCountdown.textContent = "مدة الإعلان: 15 ثانية";
+}
+
+// بدء الإعلان
+startAdBtn.addEventListener('click', () => {
+  startAdBtn.disabled = true;
+  let countdown = 15;
+  countdownTimer = setInterval(() => {
+    countdown--;
+    adCountdown.textContent = `مدة الإعلان: ${countdown} ثانية`;
+    if(countdown <= 0){
+      clearInterval(countdownTimer);
+      adOverlay.style.display = "none";
+      videoPlayer.currentTime = resumeTime;
+      videoPlayer.play();
+      startNextAdCountdown();
+    }
+  }, 1000);
+});
+
+// عداد الإعلان التالي كل دقيقتين
+function startNextAdCountdown() {
+  nextAdCountdown = 120;
+  nextAdTimerEl.textContent = `الإعلان التالي بعد: ${nextAdCountdown} ثانية`;
+  clearInterval(nextAdInterval);
+
+  nextAdInterval = setInterval(() => {
+    nextAdCountdown--;
+    nextAdTimerEl.textContent = `الإعلان التالي بعد: ${nextAdCountdown} ثانية`;
+    if(nextAdCountdown <= 0){
+      clearInterval(nextAdInterval);
+      showAdOverlay();
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
