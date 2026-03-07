@@ -1,154 +1,171 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hunter × Hunter – القناص مدبلج عربي</title>
-<style>
-body { margin:0; font-family: Arial; background:#111; color:#eee; }
-.container { max-width: 900px; margin:auto; padding:20px; }
-.header { text-align:center; }
-.header img { max-width:100%; border-radius:10px; }
-.info, .episodes { background:#222; padding:15px; border-radius:10px; margin-top:20px; }
-.info h2, .episodes h2 { color:#f39c12; margin-top:0; }
-.episode-list { list-style:none; padding:0; }
-.episode-list li { padding:10px; background:#333; margin-bottom:8px; border-radius:5px; cursor:pointer; transition:0.3s; }
-.episode-list li:hover { background:#444; }
-.player { margin-top:20px; text-align:center; position:relative; }
-video { width:100%; height:500px; border-radius:10px; background:#000; }
-#adOverlay {
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
-  position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95);
-  color:#f39c12; font-size:18px; border-radius:10px; z-index:2; text-align:center; padding:20px; display:none;
-}
-#adOverlay iframe, #adOverlay video { width:80%; height:300px; border:none; border-radius:10px; margin-bottom:20px; }
-#adOverlay button { padding:10px 20px; background:#f39c12; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px; }
-#adOverlay p { margin-top:10px; font-weight:bold; }
-#nextAdTimer { margin-top:10px; font-size:16px; color:#f39c12; }
-.footer { text-align:center; margin:30px 0 10px; font-size:0.9em; color:#777; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASTGET | تحميل التطبيق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.8);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #1e293b, #0f172a);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 92%;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .app-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+            margin-bottom: 10px;
+            border: 2px solid var(--primary);
+        }
+
+        h1 { font-size: 2.2rem; margin: 5px 0; letter-spacing: 1px; }
+        
+        .tagline { color: #94a3b8; font-size: 0.95rem; margin-bottom: 25px; }
+
+        /* قسم المميزات */
+        .features-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: right;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .features-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-item {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .feature-ar { display: block; font-weight: bold; font-size: 0.95rem; }
+        .feature-en { display: block; color: #94a3b8; font-size: 0.8rem; direction: ltr; text-align: left; }
+
+        /* زر التحميل */
+        .download-btn {
+            display: block;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+        }
+
+        .download-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        /* تنبيه التثبيت الجديد */
+        .alert-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-right: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: right;
+        }
+
+        .alert-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; font-size: 1rem; }
+        
+        .alert-ar { font-size: 0.9rem; line-height: 1.5; margin-bottom: 10px; color: #f1f5f9; }
+        
+        .alert-en { 
+            font-size: 0.85rem; 
+            line-height: 1.4; 
+            color: #cbd5e1; 
+            direction: ltr; 
+            text-align: left; 
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 10px;
+        }
+
+        footer { margin-top: 30px; color: #475569; font-size: 0.75rem; }
+    </style>
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
+        <img src="https://d.top4top.io/p_3718obhc80.png" alt="FASTGET" class="app-logo">
+        
+        <h1>FASTGET</h1>
+        <p class="tagline">وداعاً لكثرة التطبيقات! 🚀</p>
 
-  <div class="header">
-    <h1>القناص – Hunter × Hunter (مدبلج عربي)</h1>
-    <img src="https://e.top4top.io/s_3619decsa0.png" alt="Hunter x Hunter">
-  </div>
+        <div class="features-section">
+            <div class="features-title">✨ مميزات التطبيق | App Features</div>
+            
+            <div class="feature-item">
+                <span class="feature-ar">✅ تنزيل الفيديوهات من كل المنصات</span>
+                <span class="feature-en">Download videos from all platforms</span>
+            </div>
 
-  <div class="info">
-    <h2>معلومات عن الأنمي</h2>
-    <p><strong>القصة:</strong> تدور حول فتى يُدعى غون ينطلق في رحلة ليصبح صيادًا محترفًا ويبحث عن والده.</p>
-    <p><strong>النوع:</strong> أكشن – مغامرات – شونِن</p>
-    <p><strong>عدد الحلقات:</strong> 148 حلقة</p>
-    <p><strong>الدبلجة:</strong> العربية</p>
-  </div>
+            <div class="feature-item">
+                <span class="feature-ar">✅ تحويل الصور إلى PDF في ثوانٍ</span>
+                <span class="feature-en">Convert images to PDF in seconds</span>
+            </div>
 
-  <div class="episodes">
-    <h2>قائمة الحلقات</h2>
-    <ul class="episode-list">
-<!-- 👇👇 جميع الحلقات الـ148 جاهزة 👇👇 -->
+            <div class="feature-item">
+                <span class="feature-ar">✅ مسح خلفية الصور باحترافية</span>
+                <span class="feature-en">Remove image backgrounds professionally</span>
+            </div>
 
-<script>
-for(let i=1; i<=148; i++){
-  document.write(`<li data-video="https://ccdko90.com/videos/qanas/EP${i}.mp4">الحلقة ${i}</li>`);
-}
-</script>
+            <div class="feature-item">
+                <span class="feature-ar">✅ تحويل النصوص إلى صوت جودة عالية</span>
+                <span class="feature-en">High-quality Text-to-Speech</span>
+            </div>
+        </div>
 
-<!-- 👆👆 نهاية توليد الحلقات 👆👆 -->
-    </ul>
-  </div>
+        <a href="https://www.appcreator24.com/app3828480-gca9dl" class="download-btn">تنزيل FASTGET الآن</a>
 
-  <div class="player">
-    <video id="videoPlayer" controls></video>
+        <div class="alert-box">
+            <div class="alert-title">⚠️ تنبيه التثبيت | Installation Alert</div>
+            
+            <div class="alert-ar">
+                قد تظهر لديك رسالة عند التثبيت أن التطبيق قد يكون ضاراً، لكن لا داعي للقلق لأنها رسالة روتينية لأي تطبيق يتم تحميله من خارج متجر التطبيقات.
+            </div>
 
-    <div id="adOverlay">
-      <iframe id="adFrame" src="" allowfullscreen></iframe>
-      <button id="startAd">ابدأ الإعلان</button>
-      <p id="adCountdown">مدة الإعلان: 15 ثانية</p>
+            <div class="alert-en">
+                An alert may appear during installation stating the app might be harmful. Don't worry, this is a routine message for any app downloaded outside the official app stores.
+            </div>
+        </div>
+
+        <footer>&copy; 2026 FASTGET - جميع الحقوق محفوظة</footer>
     </div>
-
-    <div id="nextAdTimer">الإعلان التالي بعد: 120 ثانية</div>
-  </div>
-
-  <div class="footer">
-    <p>حقوق العرض لفريق الدبلجة أو الناشر — للاستخدام الشخصي فقط.</p>
-  </div>
-
-</div>
-
-<script>
-const videoPlayer = document.getElementById('videoPlayer');
-const adOverlay = document.getElementById('adOverlay');
-const adFrame = document.getElementById('adFrame');
-const startAdBtn = document.getElementById('startAd');
-const adCountdown = document.getElementById('adCountdown');
-const nextAdTimerEl = document.getElementById('nextAdTimer');
-
-// رابط الإعلان الجديد
-const adLink = "https://www.effectivegatecpm.com/ijseh8dbyd?key=b69f33f89c68d3cdfffbd59aab79fc4e";
-
-let currentVideo = "";
-let resumeTime = 0;
-let countdownTimer;
-let nextAdCountdown = 120;
-let nextAdInterval;
-
-// عند الضغط على أي حلقة
-document.querySelectorAll('.episode-list li').forEach(ep => {
-  ep.addEventListener('click', () => {
-    currentVideo = ep.getAttribute('data-video');
-    videoPlayer.src = currentVideo;
-    videoPlayer.pause();
-    showAdOverlay();
-  });
-});
-
-// إظهار إعلان إجباري
-function showAdOverlay() {
-  resumeTime = videoPlayer.currentTime;
-  adFrame.src = adLink;
-  adOverlay.style.display = "flex";
-  videoPlayer.pause();
-  clearInterval(nextAdInterval);
-  startAdBtn.disabled = false;
-  adCountdown.textContent = "مدة الإعلان: 15 ثانية";
-}
-
-// بدء الإعلان
-startAdBtn.addEventListener('click', () => {
-  startAdBtn.disabled = true;
-  let countdown = 15;
-  countdownTimer = setInterval(() => {
-    countdown--;
-    adCountdown.textContent = `مدة الإعلان: ${countdown} ثانية`;
-    if(countdown <= 0){
-      clearInterval(countdownTimer);
-      adOverlay.style.display = "none";
-      videoPlayer.currentTime = resumeTime;
-      videoPlayer.play();
-      startNextAdCountdown();
-    }
-  }, 1000);
-});
-
-// عداد الإعلان التالي كل دقيقتين
-function startNextAdCountdown() {
-  nextAdCountdown = 120;
-  nextAdTimerEl.textContent = `الإعلان التالي بعد: ${nextAdCountdown} ثانية`;
-  clearInterval(nextAdInterval);
-
-  nextAdInterval = setInterval(() => {
-    nextAdCountdown--;
-    nextAdTimerEl.textContent = `الإعلان التالي بعد: ${nextAdCountdown} ثانية`;
-    if(nextAdCountdown <= 0){
-      clearInterval(nextAdInterval);
-      showAdOverlay();
-    }
-  }, 1000);
-}
-</script>
 
 </body>
 </html>
